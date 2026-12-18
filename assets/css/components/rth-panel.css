@@ -1,0 +1,15 @@
+/* rth-panel.css — kartu informasi RTH yang melayang di atas peta saat penanda/poligon RTH diklik */
+
+.drawer { position: fixed; bottom: 96px; right: var(--gap); max-height: calc(100% - 300px); min-height: 200px; width: 300px; max-width: calc(100vw - 24px); color: var(--ink); z-index: 1500; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease, visibility .2s; display: flex; flex-direction: column; overflow: hidden; }
+.drawer.open { opacity: 1; visibility: visible; transform: none; }
+.drawer-head { display: flex; align-items: flex-start; gap: 12px; padding: 14px 14px 12px; border-bottom: 1px solid var(--line); }
+.drawer-head .ico { margin-top: 2px; }
+.drawer-head h3 { font-size: 16px; font-weight: 600; margin: 0; line-height: 1.25; text-wrap: balance; }
+.drawer-head .lv { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.drawer-x { margin-left: auto; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: var(--radius-sm); width: 28px; height: 28px; font-size: 17px; line-height: 1; cursor: pointer; flex: none; }
+.drawer-body { padding: 8px 14px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.drawer-body .btn2 { padding: 7px 12px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm); font-weight: 600; font-size: 12.5px; cursor: pointer; }
+.drawer-body .ket { font-size: 11.5px; color: var(--muted); margin: 0; }
+
+@media (max-width: 900px) { .drawer { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; min-height: 0; max-height: 55vh; transform: translateY(12px); } .drawer.open { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
